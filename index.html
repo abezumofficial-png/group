@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Short Link</title>
+  <script>
+    window.onload = function () {
+      let id = location.hash.replace("#", "");
+      if (!id) return;
+
+      let links = {
+        "w1": "https://google.com",
+        "w2": "https://youtube.com",
+        "w3": "https://facebook.com"
+      };
+
+      if (links[id]) {
+        window.location.href = links[id];
+      } else {
+        document.body.innerHTML = "<h2>Invalid short link</h2>";
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Short Link System Ready</h2>
+  <p>Use: yoursite.github.io/#w1</p>
+</body>
+</html>
